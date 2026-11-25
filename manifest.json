@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Graded Cards - Certificate Lookup",
+  "version": "3.2.0",
+  "description": "Hover over any graded trading card image (PSA, CGC, BGS, TAG, PCA) on any website (Google, eBay, Instagram, Facebook, Vinted, Cardmarket) to instantly read the certification number and open its official verification page.",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "offscreen",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Graded Cards - Certificate Lookup",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/*",
+        "lib/*",
+        "lib/lang-data/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

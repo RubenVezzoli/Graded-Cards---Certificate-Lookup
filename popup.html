@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cert Lookup Extension</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo-box">
+      <img src="icons/icon48.png" alt="Cert Lookup Logo" class="brand-icon">
+      <div class="header-titles">
+        <h1>Cert Lookup</h1>
+        <span class="subtitle">Card Verification Tool</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Manual Quick Lookup Card -->
+    <div class="section-card">
+      <div class="section-title">Direct Cert Lookup</div>
+      <form id="lookupForm" class="lookup-form">
+        <div class="form-row">
+          <select id="companySelect" class="form-select">
+            <option value="psa" selected>PSA</option>
+            <option value="cgc">CGC Cards</option>
+            <option value="bgs">Beckett (BGS)</option>
+            <option value="tag">TAG Grading</option>
+            <option value="pca">PCA Grade</option>
+          </select>
+          <input type="text" id="certInput" class="form-input" placeholder="e.g. 70578270 or 0018356313" autofocus required />
+        </div>
+        <button type="submit" id="lookupBtn" class="btn btn-primary">
+          <span>🔍</span><span>Verify Certificate</span><span class="btn-arrow">↗</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Preferences -->
+    <div class="section-card settings-card">
+      <label class="toggle-row">
+        <span class="toggle-label">Scan on Image Hover</span>
+        <input type="checkbox" id="autoScanToggle" class="toggle-checkbox" checked />
+        <span class="toggle-slider"></span>
+      </label>
+      <p class="toggle-hint">Automatically scan and display certification badges when hovering over card images on any website (Google, eBay, Instagram, Facebook, Vinted, etc.).</p>
+    </div>
+
+    <!-- Recent Lookups -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title">Recent Lookups</div>
+        <button type="button" id="clearHistoryBtn" class="link-btn">Clear</button>
+      </div>
+      <div id="recentList" class="recent-list">
+        <div class="empty-state" id="emptyHistoryMsg">No recent lookups yet.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Supports <b>PSA</b> • <b>CGC</b> • <b>BGS</b> • <b>TAG</b> • <b>PCA</b>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
